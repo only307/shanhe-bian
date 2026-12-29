@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'">
+<title>山河彼岸　·　云上观景台</title>
+<style>
+:root{color-scheme:dark;--gold:#ffe1ad;--ink:#151c25;--fg:#fffbef;--gutter:clamp(18px,3.6vw,74px);--book:"Songti SC","Noto Serif CJK SC","SimSun",serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;padding:0;margin:0;overflow:hidden;background:#111824;color:var(--fg);font:15px system-ui,"Microsoft YaHei",sans-serif}
+button{cursor:pointer;position:relative;border:0;background:none;color:inherit;font:inherit;display:inline-flex;align-items:center;justify-content:center;transition:color .22s,background .22s}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body,.noText{user-select:none}
+a{color:var(--gold);text-decoration-color:#fff5;text-underline-offset:4px}
+#view{position:absolute;inset:0;overflow:hidden;outline:none;touch-action:none;cursor:grab}
+#view.drag{cursor:grabbing}
+#view>canvas{display:block}
+.pnlm-world{position:absolute;left:50%;top:50%}
+.pnlm-face{position:absolute;-webkit-transform-origin:0 0;transform-origin:0 0}
+#loading{position:absolute;inset:0;display:grid;place-content:center;align-items:center;justify-items:center;gap:21px;background:radial-gradient(ellipse at 53% 62%,#465468,#1a2534 70%);z-index:3;opacity:1;transition:opacity .55s;pointer-events:none}
+#loading h1{margin:0;font:normal clamp(32px,4vw,58px)/1.45 var(--book);letter-spacing:.29em;padding-left:.29em}
+#loading p{letter-spacing:.2em;margin:0;color:#fff9e8da}
+#loading svg{color:var(--gold);width:68px;height:48px}
+.ready #loading{opacity:0}
+#top,#bottom{position:absolute;inset-inline:0;display:flex;pointer-events:none;transition:opacity .62s ease;z-index:1}
+#top{align-items:center;justify-content:space-between;top:0;padding:calc(1.75em + env(safe-area-inset-top)) var(--gutter) 76px;background:linear-gradient(#0c141eb0,#0b122032 57%,transparent)}
+#bottom{bottom:0;align-items:center;flex-direction:column;justify-content:flex-end;padding:65px 8px calc(1.72em + env(safe-area-inset-bottom));background:linear-gradient(transparent,#07111d35 23%,#07121dd9)}
+#top button,#bottom button,.tools,#scenes{pointer-events:auto}
+#brand{gap:13px;padding:0;color:var(--fg);height:47px;white-space:nowrap;text-shadow:0 1px 6px #19223790}
+#brand svg{height:34px;width:51px;color:var(--gold);filter:drop-shadow(0 1px 3px #0f1a28a6)}
+#brand strong{font:normal clamp(22px,2.22vw,36px) var(--book);letter-spacing:.19em}
+#brand span{font-size:12px;letter-spacing:.21em;padding:2px 0 2px 17px;border-left:1px solid #fffa;color:#fff8e8e8}
+.tools{display:flex;align-items:center;padding:2px;gap:3px}
+.tools button,dialog>button{border-radius:50%;padding:0;width:42px;height:42px}
+.tools button:hover,.tools button[aria-pressed=true],dialog>button:hover{background:#131b295c;color:var(--gold)}
+.tools svg,dialog>button svg{stroke:currentColor;stroke-width:1.54;stroke-linecap:round;stroke-linejoin:round;fill:none;width:22px;height:22px;filter:drop-shadow(0 2px 3px #01060bab)}
+#tour .pause,#tour[aria-pressed=true] .play,#full .small,#full[aria-pressed=true] .big{display:none}
+#tour[aria-pressed=true] .pause,#full[aria-pressed=true] .small{display:block}
+.sep{display:block;width:1px;height:17px;background:#fffbec65;margin-inline:7px}
+#scenes{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.16vw,48px);max-width:100%;margin:0}
+#scenes button{padding:14px 3px 11px;font:normal clamp(16px,1.45vw,23px) var(--book);white-space:nowrap;letter-spacing:.095em;text-shadow:0 1px 5px #101822b0}
+#scenes button:hover,#scenes [aria-current=true]{color:var(--gold)}
+#scenes button:after{content:"";position:absolute;bottom:2px;left:calc(50% - 13px);width:26px;height:1px;transform:scaleX(0);background:var(--gold);transition:transform .35s}
+#scenes [aria-current=true]:after{transform:scaleX(1)}
+#hint{font-size:12px;color:#fffbe9e8;letter-spacing:.18em;margin:0 0 7px;display:flex;align-items:center;gap:12px;text-shadow:0 2px 4px #1119}
+#hint:before,#hint:after{content:"";height:1px;width:23px;background:currentColor;opacity:.6}
+.quiet #top,.quiet #bottom,.clean #top,.clean #bottom{opacity:0}
+:is(.quiet,.clean) :is(#top,#bottom) *{pointer-events:none!important}
+.quiet #view:not(.drag){cursor:none}
+dialog{color:#f5f2e9;background:linear-gradient(140deg,#212e3ce8,#121922f7);border:1px solid #cad6e235;border-radius:13px;padding:32px 36px;max-width:min(540px,93vw);max-height:min(640px,87vh);overscroll-behavior:contain;user-select:text;box-shadow:0 18px 100px #07152855;backdrop-filter:blur(18px)}
+dialog::backdrop{background:#06101f55}
+dialog>button{position:absolute;right:12px;top:14px}
+dialog h2{margin:0 0 17px;letter-spacing:.16em;font:normal 25px var(--book);color:var(--gold)}
+dialog p,dialog dl{font-size:14px;color:#e5e9ed;line-height:1.91}
+dialog dl{display:grid;grid-template-columns:auto 1fr;gap:5px 22px;padding:16px 0;border-block:1px solid #fff2}
+dt{color:var(--gold)}dd{margin:0}
+details{margin-top:17px;font-size:13px;color:#ccd5db}
+summary{cursor:pointer;color:#f7dec1}
+pre{font:12px/1.7 system-ui;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:925px){
+ #brand span{display:none}#scenes{gap:1.51vw}#scenes button{font-size:16px}
+}
+@media(max-width:770px){
+ #scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 2.9vw}
+ #scenes button{padding:9px 3px;font-size:clamp(14px,3.9vw,17px)}
+ #hint{margin-bottom:9px;font-size:11px;letter-spacing:.06em;gap:7px}
+ .tools{gap:0}.tools button{width:37px;height:39px}
+ #brand{gap:7px}#brand svg{width:38px}#brand strong{font-size:21px}
+ #top{padding-top:calc(11px + env(safe-area-inset-top))}
+ #bottom{padding-bottom:calc(13px + env(safe-area-inset-bottom))}
+ #zoomIn,#zoomOut,.sep{display:none}
+}
+@media(max-width:410px){#brand svg{display:none}#brand strong{letter-spacing:.11em}.tools button{width:36px}#scenes{gap:3px 1.6vw}#scenes button{letter-spacing:.02em}dialog{padding:26px 24px}}
+@media(max-height:520px) and (min-width:570px){
+ #top{padding-top:5px}#bottom{padding-bottom:6px}#scenes{display:flex;gap:1.35vw}#scenes button{font-size:clamp(12px,1.96vw,16px)}
+ #hint{display:none}.tools button{height:36px;width:36px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="mountains" viewBox="0 0 68 48">
+<g stroke="currentColor" stroke-linejoin="round" stroke-width="1.55" stroke-linecap="round" fill="none">
+<path d="M3 35 15 20l9 10L38 8l15 26M20 35l4-5M43 31l9-12 13 16M38 8l-1 14-6 8M8 40h46M42 44h18"/>
+<circle cx="21" cy="11" r="4.7" fill="currentColor" stroke="none"/></g></symbol>
+</defs></svg>
+<main id="view" tabindex="0" aria-label="360 度观景台全景照片，可用方向键转动"></main>
+<div id="loading" role="status"><svg><use href="#mountains"/></svg><h1>山河彼岸</h1><p id="progress">正在展开全景</p></div>
+<header id="top">
+<button id="brand" aria-label="回到登顶视角" title="回到登顶视角（Home）"><svg><use href="#mountains"/></svg><strong>山河彼岸</strong><span>云上观景台</span></button>
+<nav class="tools" aria-label="全景操作">
+<button id="tour" title="慢速环视（空格）" aria-label="慢速环视" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="play" d="m8 4 12 8-12 8z"/><g class="pause"><path d="M8 5v14m8 0V5" stroke-width="2.5"/></g></svg></button>
+<i class="sep"></i>
+<button id="zoomOut" title="拉远（－）" aria-label="拉远"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="zoomIn" title="拉近（＋）" aria-label="拉近"><svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></button>
+<i class="sep"></i>
+<button id="help" title="这张全景（I）" aria-label="查看操作和出处"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16.2v-5.3M12 7.9h.01" stroke-width="2.15"/></svg></button>
+<button id="full" title="全屏（F）" aria-label="切换全屏" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="big" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="small" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></svg></button>
+</nav>
+</header>
+<footer id="bottom">
+<p id="hint">拖动环顾　·　滚轮拉近　·　双击全屏</p>
+<nav id="scenes" aria-label="转向八景"></nav>
+</footer>
+<dialog id="about">
+<button id="close" autofocus title="关闭" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+<h2>云上观景台</h2>
+<p>这张全景取自《山河彼岸》观景优化版。六个方向在同一地点、同一时刻拍下，转一圈就能看全八景。</p>
+<p>要沿河散步、走上木桥，或看云、水和飞鸟的变化，请运行交付目录中的「山河彼岸.exe」。也可以从「直达观景台.exe」出发。</p>
+<dl>
+<dt>拖动或方向键</dt><dd>上下左右环顾</dd>
+<dt>滚轮或双指</dt><dd>拉近、拉远</dd>
+<dt>空格</dt><dd>开始或停止慢速环视</dd>
+<dt>数字 1 至 8</dt><dd>转向下方对应风景</dd>
+<dt>Home 或点标题</dt><dd>回到登顶视角</dd>
+<dt>双击或 F</dt><dd>切换全屏</dd>
+<dt>H</dt><dd>隐藏或恢复界面</dd>
+</dl>
+<p>中国八景在游戏中相邻。真实高程与卫星影像经过缩放、重组和艺术处理，景物之间的方位和距离按观景需要设计。</p>
+<details><summary>画面来源与授权</summary><pre>@@SOURCE@@</pre></details>
+<details><summary>全景渲染器</summary><pre>Pannellum 2.5.7 · Matthew Petroff
+https://github.com/mpetroff/pannellum
+
+@@LICENSE@@</pre></details>
+</dialog>
+<script>@@LIB@@</script>
+<script type="application/json" id="photos">@@PHOTOS@@</script>
+<script>@@CONTROLLER@@</script>
+</body></html>

@@ -1,0 +1,2 @@
+c0e414792b5e34912d731520d08cfa3741a4ecca6a09bb0e437c2ebef7d45be7 *shanhe-bian-assets.zip
+6dd7010927dcf34f4a518d522d6a51cdd505dc84f9f189e7cd96856ee3acd0ae *shanhe-bian-windows-x64.zip

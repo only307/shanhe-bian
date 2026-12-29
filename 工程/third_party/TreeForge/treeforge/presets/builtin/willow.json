@@ -1,0 +1,18 @@
+{
+  "name": "willow",
+  "description": "Weeping willow — long pendulous branches hanging from a broad crown.",
+  "algorithm": "recursive",
+  "tags": ["broadleaf", "riparian", "weeping"],
+  "parameters": {
+    "height": 9.0, "base_radius": 0.4, "taper": 0.85, "flare": 0.4,
+    "levels": 5, "branches": 5, "branch_angle": 40.0, "angle_variation": 16.0,
+    "length_ratio": 0.72, "radius_ratio": 0.6, "curvature": 8.0, "twist": 90.0,
+    "gnarliness": 0.25, "segments": 12, "radial_segments": 8,
+    "trunk_split_height": 0.35, "apical_dominance": 0.2, "split_variation": 0.7,
+    "curve_variation": 0.4, "twig_upturn": 0.0, "habit": "weeping",
+    "leaf_shape": "lanceolate", "leaf_width": 0.5, "leaf_size": 0.32, "leaf_droop": 60.0,
+    "foliage_density": 1.6, "bark_style": "furrowed", "bark_tile": 6.0, "seed": 21
+  },
+  "materials": {"bark_color": [0.33, 0.28, 0.2], "leaf_color": [0.36, 0.52, 0.24]},
+  "randomize": {"height": [7.0, 12.0]}
+}

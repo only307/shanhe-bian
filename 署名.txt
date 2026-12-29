@@ -1,0 +1,51 @@
+﻿《山河彼岸》观景优化版  ·  随片署名
+游戏画面、截图、全景与实机录像使用下列资料。完整清单与改编说明见《素材来源及授权》。
+
+Derived from Federal Office of Topography swisstopo
+SWISSIMAGE 10 cm · 2025 · 2736-1213，草地表面经裁切、重采样与重着色。
+https://www.swisstopo.admin.ch/en/terms-of-use-free-geodata-and-geoservices
+
+Contains modified Copernicus Sentinel data 2024.
+Terrain Tiles by Mapzen / Tilezen, via AWS Open Data.
+SRTM data courtesy of the U.S. Geological Survey. NASA / NGA.
+GMTED2010 data courtesy of the U.S. Geological Survey. ETOPO1, NOAA.
+Map services and data available from U.S. Geological Survey, National Geospatial Program.
+https://registry.opendata.aws/terrain-tiles/
+https://www.sciencebase.gov/catalog/item/62171f45d34ec739b2dbf3c2
+
+CMAB-The World's First National-Scale Multi-Attribute Building Dataset
+Yecheng Zhang, Huimin Zhao & Ying Long. 2025, v7. figshare.
+https://doi.org/10.6084/m9.figshare.27992417.v7
+CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+取用上海局部建筑轮廓、高度及用途估计值。按画面重排、变形、简化、三角化并重新绘制外墙和照明。
+
+当代上海建筑与黄浦江游船
+
+以下为 Polyfork 发布的免费版 GLB 网格。以 CC BY 4.0 许可使用。
+Free meshes by Polyfork under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+https://polyfork.dev/licensing
+https://polyfork.dev/kit/contemporary-shanghai-7f0da9
+
+原始 GLB 文件未改动。游戏内按街区重排并调整尺寸、拆分窗格和立面、重建材质坐标与灯光、烘焙遮蔽和间接光、加入水面运动并编译为游戏网格。
+The original GLBs are unmodified. Game adaptations include placement and scale, separated windows and facades, new material coordinates, relighting, baked occlusion, water motion and compilation into game geometry.
+
+Custom House, The Bund, Shanghai by Polyfork (https://polyfork.dev/asset/beaux-arts-granite-clock-8bd713), CC BY 4.0
+Art Deco Apartment House by Polyfork (https://polyfork.dev/asset/art-deco-apartment-house-a7856b), CC BY 4.0
+Bund Granite Commercial Block by Polyfork (https://polyfork.dev/asset/bund-granite-commercial-block-42348b), CC BY 4.0
+Riverside Convention Centre with Two Glass Globes by Polyfork (https://polyfork.dev/asset/riverside-convention-centre-with-4ca093), CC BY 4.0
+Street Block with Flats over Shops by Polyfork (https://polyfork.dev/asset/street-block-with-flats-a5d038), CC BY 4.0
+French Concession Garden House by Polyfork (https://polyfork.dev/asset/french-concession-garden-house-df96b9), CC BY 4.0
+Lane-Mouth Shophouse Row by Polyfork (https://polyfork.dev/asset/lane-mouth-shophouse-row-aa6678), CC BY 4.0
+Huangpu Sightseeing Boat by Polyfork (https://polyfork.dev/asset/huangpu-sightseeing-boat-da0b2c), CC BY 4.0
+Rounded Street-Corner Building by Polyfork (https://polyfork.dev/asset/rounded-street-corner-building-168c81), CC BY 4.0
+Shikumen Lane House Row by Polyfork (https://polyfork.dev/asset/shikumen-lane-house-row-1c5115), CC BY 4.0
+Six-Storey Workers' Village Walk-Up by Polyfork (https://polyfork.dev/asset/six-storey-workers-village-036438), CC BY 4.0
+
+Adrien Lebreton, Alexandra de Brito, Ewen Blaise, Thomas Jegorel, Léa Goin, Pierre-Guillaume Grisot, Estelle Nicolas & Louise Helary (2026).
+Drone images and their annotations of sheep in various conditions (for computer vision purpose). Zenodo, ICAERUS. https://doi.org/10.5281/zenodo.18889623
+Creative Commons Attribution 4.0 International · https://creativecommons.org/licenses/by/4.0/
+使用 5 份垂直俯拍的羊群位置标注，经筛选、旋转、缩放、间距调整和坡面适配用于草地布群。保留原始文字标注，不含航拍照片。
+
+天空、扫描模型与部分表面由 Poly Haven 等以 CC0 提供。场地录音取自 yörgen 整理的 AustralWaves CC0 合集。
+使用 Noto Sans CJK JP / SC，© 2014-2021 Adobe (http://www.adobe.com/). Noto is a trademark of Google Inc. SIL OFL 1.1.

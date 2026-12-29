@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>山河彼岸 · 原版与优化版实机对照</title>
+<style>
+:root{--ink:#101822;--muted:#aebccc;--paper:#f8f3e7;--gold:#ebc894;--rule:#39424a;--serif:"Songti SC","Source Han Serif SC","SimSun","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--paper);margin:0;font:14px/1.54 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif}
+main{width:min(94vw,1920px,max(805px,calc((100vh - 257px)*16/9)));margin:auto}
+header,.line,#switch,.counter,.left,nav,.version,.control{display:flex;align-items:center}
+header,.line{justify-content:space-between}
+button{appearance:none;font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;line-height:1.4}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.3em}
+button:hover,a:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{padding:14px 0;gap:16px}
+.left{gap:12px}
+.left a{font:600 23px var(--serif);letter-spacing:.14em;white-space:nowrap}
+.left span{font-size:12px;border-left:1px solid var(--rule);padding-left:12px;color:var(--muted);letter-spacing:.14em}
+nav{gap:3px}
+nav button{font-size:14px;letter-spacing:.1em;padding:6px 15px;border-bottom:2px solid transparent}
+nav button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.counter{gap:20px;font-size:12px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+#number{color:var(--muted)}
+#expand[hidden]{display:none}
+#expand{display:flex;align-items:center;gap:7px;line-height:2.3em}
+#stage{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:#0b111b;touch-action:pan-y pinch-zoom;cursor:ew-resize;user-select:none;isolation:isolate;-webkit-user-select:none}
+#stage img{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#older{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#stage:focus-visible{outline-offset:2px}
+#stage[data-side=new] .v0,#stage[data-side=old] .v1,#stage:not([data-side=both]) .stick{visibility:hidden}
+.badge{pointer-events:none;position:absolute;top:14px;background:rgba(8,18,30,.67);padding:4px 11px;letter-spacing:.08em;border-radius:2px;color:white;font-size:12px}
+.v0{left:14px}.v1{right:14px}
+.stick{pointer-events:none;position:absolute;left:var(--split);transform:translateX(-50%);height:100%;width:2px;background:#fff;box-shadow:0 0 4px #0006}
+.stick b{display:grid;place-items:center;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:39px;height:39px;border:2px solid white;border-radius:100%;color:white;background:#101822ab;box-shadow:0 1px 7px #0004}
+#state{position:absolute;left:50%;top:72%;transform:translate(-50%,-50%);padding:6px 13px;background:#101822cf;cursor:default;white-space:nowrap}
+#state:empty{display:none}
+.line{gap:14px;padding:14px 0}
+.control{gap:16px}
+.change{color:var(--gold);height:32px;width:30px;border:1px solid var(--rule);display:grid;place-items:center}
+.change:hover{border-color:var(--gold)}
+h1,h2,p{margin:0}
+h1{font:600 20px/1.4 var(--serif);letter-spacing:.13em}
+#note{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;margin-left:5px}
+#switch{border:1px solid #576576;border-radius:3px;overflow:hidden}
+#switch button{padding:6px 16px;font-size:13px}
+#switch button[aria-pressed=true]{color:#152235;background:var(--gold)}
+#cards{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:min(.78vw,13px);padding:2px}
+#cards button{color:var(--muted);font-size:13px;letter-spacing:.03em}
+#cards img{display:block;width:100%;aspect-ratio:16/9;background-color:#1b283b;margin-bottom:8px;opacity:.79}
+#cards button:hover img,#cards button[aria-pressed=true] img{outline:2px solid var(--gold);outline-offset:2px;opacity:1}
+#cards button:hover,#cards button[aria-pressed=true]{color:var(--gold)}
+footer{border-top:1px solid var(--rule);color:var(--muted);padding:13px 0 22px;margin-top:14px;font-size:13px;display:flex;justify-content:space-between;align-items:start;gap:20px;flex-wrap:wrap}
+footer div{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}
+details{max-width:660px}
+summary{cursor:pointer;color:var(--paper);margin:4px 0}
+details p{line-height:1.93;max-width:690px}details a{color:var(--gold)}
+:fullscreen body{background:#05090d}
+:fullscreen main{width:min(100vw,calc(100vh*16/9));height:100vh;display:grid;place-items:center}
+:fullscreen header,:fullscreen .line,:fullscreen #cards,:fullscreen footer{display:none}
+#stage #shrink{position:absolute;right:10px;bottom:10px;color:white;background:#101822b5;padding:6px 11px;display:none}
+:fullscreen #stage #shrink{display:block}
+@media(max-width:835px){
+ main{width:95vw}
+ .left span,#note{display:none}
+ header{padding:11px 0}
+ .counter{gap:14px}
+ .control{gap:12px}
+ nav button{padding:5px 11px}
+ #cards button{font-size:12px;letter-spacing:0}
+ #cards{gap:10px}
+ footer{gap:8px}
+}
+@media(max-width:665px){
+ .left a{font-size:21px}
+ .left span{display:block}
+ header{flex-wrap:wrap;gap:6px 2px;padding-bottom:10px}
+ nav{order:3;width:100%;justify-content:space-around}
+ nav button{flex:1}
+ h1{font-size:17px;letter-spacing:.035em}
+ .change{width:25px;height:31px}
+ .control{gap:7px}
+ #switch button{padding:6px 9px}
+ .badge{font-size:11px;top:7px;padding:3px 8px}
+ .v0{left:7px}.v1{right:7px}
+ #cards{grid-template-columns:repeat(4,1fr);gap:13px 9px}
+ footer div{gap:9px}
+ footer{font-size:12px}
+ .line{gap:5px}
+ .stick b{width:32px;height:32px}
+}
+@media(max-width:386px){
+ .left span{display:none}
+ #switch button{padding:5px}
+ .line{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="left"><a href="../观景手册.html" title="打开观景手册">山河彼岸</a><span>实机对照</span></div>
+ <nav aria-label="选择章节"><button>登桥</button><button>八景</button><button>交界</button><button>望远</button></nav>
+ <div class="counter"><span id="number" aria-live="polite"></span><button id="expand" title="全屏 F"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 6V1H6M10 1H15V6M15 10V15H10M6 15H1V10"/></svg>全屏</button></div>
+</header>
+<div id="stage" style="--split:50%" tabindex="0" role="slider" aria-label="原版宽度，左右拖动对照两版，按上下键切换机位" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+ <img id="newer" alt="优化版" draggable="false">
+ <img id="older" alt="原版" draggable="false">
+ <div class="badge v0">原版</div><div class="badge v1">优化版</div>
+ <div class="stick"><b><svg width="23" height="16" viewBox="0 0 23 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 2 -6 6 6 6m7-12 6 6-6 6"/></svg></b></div>
+ <div id="state" role="status">读取本地原图…</div>
+ <button id="shrink">退出全屏</button>
+</div>
+<section class="line" aria-label="机位和版本">
+ <div class="control">
+  <button class="change" id="prev" title="上一处 ↑" aria-label="上一处"><svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none"><path d="M11 2 5 8l6 6"/></svg></button>
+  <h1 id="name" aria-live="polite"></h1>
+  <button class="change" id="next" title="下一处 ↓" aria-label="下一处"><svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none"><path d="m5 2 6 6-6 6"/></svg></button>
+  <span id="note"></span>
+ </div>
+ <div id="switch" role="group" aria-label="选择对照方式"><button title="1">原版</button><button title="2">对照</button><button title="3">优化版</button></div>
+</section>
+<section id="cards" aria-label="八个拍摄位置"></section>
+<footer>
+ <section>
+  <p>横向拖动画面或按 ← → 移动分界线，↑ ↓ 切换机位。按 1、2、3 看原版、对照或优化版。</p>
+  <details><summary>拍摄方法与原图</summary>
+   <p>两版采用同样的地面坐标、方向、垂直视角与游戏时刻，视点高出各自路面 1.625 米。每次构图连续渲染 21 帧，取第 21 帧的 1920 × 1080 原始 PNG。页面仅缩放显示，不对原图调色或修图。为便于横向比较，部分机位的视角与游玩时的默认值略有差别。</p>
+   <p>查看当前机位的 <a id="openOld" target="_blank" rel="noopener">原版原图 ↗</a> 或 <a id="openNew" target="_blank" rel="noopener">优化版原图 ↗</a>，另附 <a href="实测数据/两版机位.csv">机位参数及校验值</a>。</p>
+  </details>
+ </section>
+ <div><a href="../观景手册.html">实机录像</a><a href="../云上观景台.html">云上观景台</a><a href="../署名.txt">署名</a></div>
+</footer>
+</main>
+<script>
+'use strict';
+const views=%%VIEWS%%, $=s=>document.querySelector(s);
+const stage=$('#stage'),elOld=$('#older'),elNew=$('#newer'),statusBox=$('#state');
+const groups=[...document.querySelectorAll('nav button')], modes=[...document.querySelectorAll('#switch button')];
+const sources=v=>['原版','优化版'].map(d=>'同机位实拍/'+d+'/'+v.id+'.png');
+let page=-1,num=7,position=50,renderId=0,drag=null;
+function adjust(p){
+ position=Math.max(0,Math.min(100,Math.round(p*10)/10));
+ stage.style.setProperty('--split',position+'%');
+ stage.setAttribute('aria-valuenow',position);
+ stage.setAttribute('aria-valuetext','原版 '+position+'%');
+ stage.dataset.side=position==0?'new':position==100?'old':'both';
+ modes.forEach((b,k)=>b.setAttribute('aria-pressed',(k==0?position==100:k==1?position>0&&position<100:position==0)));
+}
+function makeCards(g){
+ const row=$('#cards');
+ row.replaceChildren();
+ for(let j=8*g;j<8*g+8;j++){
+  const b=document.createElement('button'),img=document.createElement('img');
+  img.alt='';img.src=sources(views[j])[1];img.decoding='async';img.loading='lazy';
+  b.append(img,views[j].name);b.onclick=()=>show(j);row.append(b);
+ }
+}
+function load(p){
+ const image=new Image();
+ return new Promise((ok,fail)=>{image.onload=()=>ok(image);image.onerror=fail;image.src=p});
+}
+async function show(n){
+ const index=(n+views.length)%views.length,g=Math.floor(index/8),v=views[index];
+ num=index;
+ groups.forEach((b,i)=>b.setAttribute('aria-pressed',i==g));
+ if(page!==g){makeCards(g);page=g}
+ [...$('#cards').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==index%8));
+ $('#number').textContent=String(index+1).padStart(2,'0')+' / '+views.length;
+ $('#name').textContent=v.name;
+ $('#note').textContent='方位 '+v.yaw+'°　视角 '+v.fov+'°';
+ document.title=v.name+' · 山河彼岸实机对照';
+ const token=++renderId,p=sources(v);
+ stage.setAttribute('aria-busy','true');
+ const wait=setTimeout(()=>{if(token===renderId)statusBox.textContent='读取本地原图…'},170);
+ try{
+  const pair=await Promise.all(p.map(load));
+  if(token!==renderId)return;
+  elOld.src=pair[0].src;elNew.src=pair[1].src;
+  elOld.alt=v.name+'原版';elNew.alt=v.name+'优化版';
+  $('#openOld').href=p[0];$('#openNew').href=p[1];
+  stage.setAttribute('aria-busy','false');
+  statusBox.textContent='';stage.dataset.ready=v.id;
+  try{history.replaceState(null,'','#'+v.id)}catch(e){}
+ }catch(e){
+  if(token!==renderId)return;
+  statusBox.textContent='请保留旁边的「同机位实拍」文件夹';
+  elOld.removeAttribute('src');elNew.removeAttribute('src');
+  stage.setAttribute('aria-busy','false');
+ }finally{clearTimeout(wait)}
+}
+function move(e){
+ const r=stage.getBoundingClientRect();
+ adjust(100*(e.clientX-r.left)/r.width);
+}
+stage.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0||e.target===$('#shrink'))return;
+ stage.setPointerCapture(e.pointerId);drag=e.pointerId;move(e);
+};
+stage.onpointermove=e=>{if(drag===e.pointerId)move(e)};
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=e=>{if(drag===e.pointerId)drag=null};
+groups.forEach((b,i)=>b.onclick=()=>show(i*8));
+modes.forEach((b,i)=>b.onclick=()=>adjust(100-i*50));
+$('#prev').onclick=()=>show(num-1);
+$('#next').onclick=()=>show(num+1);
+async function screenMode(){
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else await document.documentElement.requestFullscreen();
+ }catch(e){$('#expand').textContent='浏览器未允许全屏'}
+}
+$('#expand').onclick=$('#shrink').onclick=screenMode;
+if(!document.fullscreenEnabled)$('#expand').hidden=true;
+window.addEventListener('keydown',e=>{
+ if(e.shiftKey||e.ctrlKey||e.metaKey||e.altKey)return;
+ switch(e.key){
+  case 'ArrowLeft':adjust(position-3);break;
+  case 'ArrowRight':adjust(position+3);break;
+  case 'ArrowUp':show(num-1);break;
+  case 'ArrowDown':show(num+1);break;
+  case 'Home':adjust(0);break;
+  case 'End':adjust(100);break;
+  case '1':case '2':case '3':adjust(150-Number(e.key)*50);break;
+  case 'f':case 'F':screenMode();break;
+  default:return;
+ }
+ e.preventDefault();
+});
+function target(){
+ const index=views.findIndex(v=>'#'+v.id===location.hash);
+ show(index<0?7:index);
+}
+window.addEventListener('hashchange',target);
+adjust(50);target();
+</script>
+</body>
+</html>

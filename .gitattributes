@@ -1,0 +1,7 @@
+# 保留源码、脚本与随附组件的原始字节，避免自动换行转换。
+* -text
+*.png binary
+*.jpg binary
+*.dds binary
+*.ico binary
+**/third_party/** linguist-vendored

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>山河彼岸 · 观景优化版 · 实机观景手册</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f3eb;--ink:#172945;--grey:#566371;--light:#dad7ce;--red:#973b29;--gold:#cca477;--serif:"Songti SC","Source Han Serif SC","SimSun","Noto Serif CJK SC",serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif}
+main,footer{width:min(1432px,92vw);margin:0 auto}
+h1,h2,h3,p{margin:0}
+button,a{color:inherit;text-underline-offset:.28em}
+button{font:inherit;text-align:left;border:0;border-radius:0;background:none;cursor:pointer}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #bc6248;outline-offset:4px}
+a:hover{color:var(--red)}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0 22px}
+.brand,.headlinks,.badge,.lead,.descr,.meta,.heading,footer,.line{display:flex;align-items:center;gap:14px}
+.stamp{display:grid;place-items:center;flex:none;width:47px;height:47px;background:var(--red);color:var(--paper);border-radius:11px 7px 11px 8px;transform:rotate(-3deg)}
+.stamp svg{width:39px;height:39px}
+h1,h2,.view strong{font-family:var(--serif)}
+h1{font-size:clamp(29px,3.4vw,48px);letter-spacing:.125em;line-height:1.1}
+.vol{font:12px/1.4 Georgia,serif;letter-spacing:.23em;margin-top:6px;color:#574d46}
+.headlinks{gap:26px;font-size:14px;flex-wrap:wrap}
+.headlinks a{text-decoration:none;border-bottom:1px solid var(--light)}
+.player{display:grid;grid-template-columns:minmax(0,1fr) clamp(278px,22vw,325px);color:#fffaf0;background:#13213a}
+.stage{min-width:0;align-self:center;position:relative;background:#0c192d}
+video{background:#0c192d;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.index{min-width:0;display:flex;flex-direction:column;gap:10px;padding:23px 18px 20px 21px;position:relative}
+.switch{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.switch button{color:#b8c8da;padding:0 0 10px;line-height:1.5;border-bottom:1px solid #48566e;font-size:15px}
+.switch small{display:block;margin-top:3px;color:#c6d2e0;letter-spacing:.09em;font-size:12px;font-family:Georgia,serif}
+.switch button[aria-pressed=true]{border-bottom:2px solid #f4c892;color:#ffdaae}
+.list{flex:1;position:relative;min-height:237px}
+.chapters{position:absolute;inset:0;overflow-y:auto;scrollbar-color:#7d8998 #172741;scrollbar-width:thin}
+.timeLink{padding:8px 10px 8px 7px;display:flex;align-items:center;justify-content:space-between;gap:5px;line-height:1.52;font-size:14px;width:100%;border-left:2px solid transparent;color:#e7ecf2}
+.timeLink:hover{background:#223654}
+.timeLink[aria-current="true"]{background:#283b56;border-left-color:#f2be85;color:#ffdaae}
+time,.dur,.no{font:13px/1.45 Consolas,monospace;font-variant-numeric:tabular-nums}
+.timeLink time{color:#c5d1df}
+.meta{font-size:14px;color:var(--grey);justify-content:space-between;align-items:flex-start;margin:14px 0 28px}
+#spot{color:#293e5a;font-weight:bold}
+.meta a{white-space:nowrap}
+#format{color:#81412f}
+#format:empty{display:none}
+#notice{color:#fbdbb5;line-height:1.6;font-size:13px}
+#notice:empty{display:none}
+.section{border-top:1px solid #b8b7b0;padding:30px 0 41px;scroll-margin-top:12px}
+.heading{justify-content:space-between;align-items:baseline;gap:8px 23px;flex-wrap:wrap;margin-bottom:22px}
+.lead{align-items:baseline}
+.no{font-size:17px;color:var(--red)}
+h2{letter-spacing:.087em;font-size:clamp(22px,2.3vw,29px)}
+.heading p,.note,.subnote{color:var(--grey);font-size:14px}
+.views{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}
+.view{padding:0;display:flex;flex-direction:column;justify-content:flex-start;gap:3px}
+.view img{width:100%;height:auto;display:block;background:#dad5c7;transition:filter .25s}
+.view:hover img{filter:brightness(1.08)}
+.view:hover strong{color:var(--red)}
+.view strong{font-size:21px;letter-spacing:.07em}
+.descr{justify-content:space-between;width:100%;margin-top:5px}
+.descr time{color:var(--red)}
+.note{line-height:1.6}
+.guide{display:grid;grid-template-columns:1fr 1.6fr;gap:48px}
+.intro{font:19px/1.85 var(--serif);max-width:35em}
+.intro strong{font-weight:bold}
+.intro a{font:14px/2 sans-serif}
+.guide dl{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;margin:0;align-content:start}
+.guide dl div{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--light);padding:8px 0;font-size:14px}
+.guide dt,.guide dd{margin:0}
+.guide dd{color:#43516a}
+kbd{font:14px/1.4 Consolas,"Microsoft YaHei UI",sans-serif;font-weight:600}
+footer{padding:18px 0 38px;border-top:1px solid #b8b7b0;justify-content:space-between;flex-wrap:wrap;align-items:baseline;font-size:14px}
+footer p{color:var(--grey)}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:1050px){
+ .player{grid-template-columns:minmax(0,1fr) 253px}.index{padding:15px 11px}
+ .views{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .timeLink{font-size:13px}
+ .guide{grid-template-columns:1fr;gap:22px}
+ .intro{max-width:none}
+}
+@media(max-width:825px){
+ header,.meta{align-items:flex-start;flex-direction:column;gap:13px}
+ .meta{gap:4px}
+ .headlinks{gap:16px}
+ .player{display:block}.index{padding:18px}.list{min-height:214px}
+ .timeLink{font-size:15px}.switch button{display:flex;justify-content:flex-start;gap:10px}
+ .vol{font-size:10px}.stamp{width:39px;height:39px}
+ .views{column-gap:14px}.view strong{font-size:19px}
+ .guide dl{column-gap:26px}
+}
+@media(max-width:570px){
+ .views{grid-template-columns:1fr;row-gap:23px}.guide dl{grid-template-columns:1fr}
+ .heading p,.note,.meta,.headlinks{font-size:13px}.index{padding:12px}
+ .intro{font-size:17px}.timeLink{font-size:14px}
+ header{padding-top:19px}.section{padding:21px 0 30px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand">
+  <div class="stamp" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M5 26 14 17 18 20 23 10 30 23 37 19 43 26M6 30H40M7 35H18M31 35H39M11 40H17M27 40H37" stroke-width="2.4"/><path d="M25 30Q27 33 23 35T24 42" stroke-width="2.6"/></svg></div>
+  <div><h1>山河彼岸</h1><p class="vol">RIVERS BEYOND　/　观景优化版</p></div>
+ </div>
+ <nav class="headlinks" aria-label="页内导航">
+  <a href="云上观景台.html">云上观景台 ↗</a><a href="#play">游戏操作</a><a href="#scenes">八景索引</a><a href="验收/原版与优化版.html">两版对照</a><a href="验收/验收报告.md">验收报告</a>
+ </nav>
+</header>
+<section id="screen" aria-label="实机录像与章节" class="player">
+ <div class="stage">
+  <video id="film" preload="metadata" playsinline controls poster="验收/实录画面/起点.jpg" src="验收/%%MAIN%%" aria-label="街道登桥、双环视与折返实录">请在验收文件夹中直接播放 MP4。</video>
+ </div>
+ <div class="index">
+  <div class="switch" role="group" aria-label="切换实录">
+   <button id="full" aria-pressed="true" aria-controls="route">全程往返<small>01　%%DURATION%%</small></button>
+   <button id="close" aria-pressed="false" aria-controls="joint">八处交界<small>02　%%SEAMTIME%%</small></button>
+  </div>
+  <div class="list">
+   <div class="chapters" id="route">%%ROUTE%%</div>
+   <div class="chapters" id="joint" hidden>%%LIST%%</div>
+  </div>
+  <p id="notice" role="status"></p>
+ </div>
+</section>
+<div class="meta">
+ <span id="spot">01　河畔小镇</span>
+ <span>程序内自动走位，实时录制，无剪切。<span id="format"></span>可直接打开原片　<a href="验收/%%MAIN%%">01 往返</a>　<a href="验收/%%JOINTS%%">02 交界</a></span>
+</div>
+<section class="section" id="scenes">
+ <div class="heading">
+  <div class="lead"><span class="no">01</span><h2>八景索引</h2></div>
+  <p>点击画面跳到对应的实录片段。也可以在<a href="云上观景台.html">云上观景台</a>自由转动全景。</p>
+ </div>
+ <div class="views">%%CARDS%%</div>
+</section>
+<section class="section" id="play">
+ <div class="heading"><div class="lead"><span class="no">02</span><h2>走进河岸</h2></div>
+  <p>Windows x64　·　默认 1920 × 1080　·　单人离线</p></div>
+ <div class="guide">
+  <div class="intro">
+   <p>打开「山河彼岸」文件夹，双击 <strong>山河彼岸.exe</strong>。沿河穿过亮灯的街道，循着木桥上的灯向上走。在半途变宽的桥面停一停，回望刚走过的河岸。</p>
+   <p>想直接看山河，双击 <strong>直达观景台.exe</strong>。低头能看见八景的方位。站定后按空格，约 50 秒环视一圈。再按空格就停，移动鼠标或迈步也能随时接手。</p>
+   <p>按 F8 可把游戏画面存入「照片」文件夹。移动游戏时，请连同 data 和许可文件夹一起复制。</p>
+   <a href="先读我_启动与操作.txt">查看完整操作说明</a>
+  </div>
+  <dl>
+   <div><dt><kbd>W A S D</kbd></dt><dd>前后左右</dd></div>
+   <div><dt><kbd>鼠标 / 方向键</kbd></dt><dd>自由环顾</dd></div>
+   <div><dt><kbd>Shift</kbd></dt><dd>加速</dd></div>
+   <div><dt><kbd>Ctrl</kbd></dt><dd>慢走</dd></div>
+   <div><dt><kbd>Ctrl + 方向键</kbd></dt><dd>慢转</dd></div>
+   <div><dt><kbd>空格</kbd></dt><dd>环视一圈 / 停止</dd></div>
+   <div><dt><kbd>F8</kbd></dt><dd>拍照</dd></div>
+   <div><dt><kbd>按住右键 / Z</kbd></dt><dd>望远</dd></div>
+   <div><dt><kbd>−　+　0</kbd></dt><dd>调整鼠标灵敏度</dd></div>
+   <div><dt><kbd>Tab / 左键</kbd></dt><dd>释放 / 收回鼠标</dd></div>
+   <div><dt><kbd>F11</kbd></dt><dd>全屏</dd></div>
+   <div><dt><kbd>M</kbd></dt><dd>切换声音</dd></div>
+   <div><dt><kbd>Esc</kbd></dt><dd>退出</dd></div>
+  </dl>
+ </div>
+</section>
+</main>
+<footer><p>实机画面与原声均可离线观看。<a href="署名.txt">画面署名</a></p>
+ <div class="links"><a href="素材来源及授权.md">素材与授权</a><a href="验收/实测数据/视频章节.csv">章节时间表</a><a href="#screen">回到播放器 ↑</a></div>
+</footer>
+<script>
+"use strict";
+(function(){
+ const node=function(id){return document.getElementById(id)};
+ const film=node('film'),message=node('notice'),spot=node('spot');
+ const tabs=[node('full'),node('close')],panels=[node('route'),node('joint')];
+ const originals=['验收/%%MAIN%%','验收/%%JOINTS%%'];
+ const alternate=%%ALTERNATE%%;
+ const webm=alternate&&film.canPlayType&&film.canPlayType('video/webm; codecs="vp9, opus"');
+ const mp4=film.canPlayType&&film.canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"');
+ const sources=webm&&!mp4?alternate:originals;
+ if(sources===alternate){
+   film.src=sources[0];film.load();
+   node('format').textContent='当前播放兼容版。';
+ }
+ const routes=panels.map(function(panel){return Array.from(panel.querySelectorAll('.timeLink'))});
+ let current=0,token=0,selected=null;
+ function update(time,scroll){
+   const items=routes[current];
+   let hit=items[0];
+   for(const item of items){if(+item.dataset.t<=time+.025)hit=item}
+   if(selected!==hit){
+     if(selected)selected.removeAttribute('aria-current');
+     hit.setAttribute('aria-current','true');selected=hit;
+     spot.textContent=(current?'02　':'01　')+hit.dataset.name;
+   }
+   const list=panels[current];
+   if(scroll&&!list.matches(':hover')&&!list.contains(document.activeElement)){
+     const top=hit.offsetTop,bottom=top+hit.offsetHeight;
+     if(top<list.scrollTop||bottom>list.scrollTop+list.clientHeight)list.scrollTop=Math.max(0,top-list.clientHeight*.35);
+   }
+ }
+ function start(which,time,bringBack){
+   const id=++token,change=which!==current;
+   current=which;message.textContent='';
+   tabs.forEach(function(tab,n){
+      tab.setAttribute('aria-pressed',String(n===which));panels[n].hidden=n!==which;
+   });
+   if(change){
+     film.pause();
+     film.setAttribute('aria-label',which?'八处交界连续实录':'街道登桥、双环视与折返实录');
+     film.removeAttribute('poster');
+     film.src=sources[which];film.load();
+   }
+   if(bringBack)node('screen').scrollIntoView({block:'start'});
+   const seek=function(){if(id===token)film.currentTime=time};
+   if(film.readyState>=1)seek();else film.addEventListener('loadedmetadata',seek,{once:true});
+   update(time,true);
+   const started=film.play();
+   if(started&&started.catch)started.catch(function(e){
+     if(id===token&&e.name!=='AbortError')message.textContent='请点击播放器继续，或打开下方 MP4 原片。';
+   });
+ }
+ document.querySelectorAll('[data-film]').forEach(function(btn){
+   btn.addEventListener('click',function(){start(+btn.dataset.film,+btn.dataset.t,btn.classList.contains('view'))});
+ });
+ tabs.forEach(function(tab,n){tab.addEventListener('click',function(){
+    if(current!==n)start(n,0,false);else start(n,film.ended?0:film.currentTime,false);
+ })});
+ film.addEventListener('timeupdate',function(){update(film.currentTime,true)});
+ film.addEventListener('playing',function(){message.textContent=''});
+ film.addEventListener('error',function(){message.textContent='浏览器无法加载此片，请保留原目录结构，直接打开验收目录内的 MP4。'});
+ update(0,false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# 从 Releases 解压的文件
+/工程/raw/
+/素材包许可/
+/release-assets/
+*.zip
+
+# 本机生成的文件
+/制作记录/
+/交付/
+.vs/
+.vscode/
+.idea/
+.venv/
+__pycache__/
+*.py[cod]
+*.obj
+*.pdb
+*.exe
+*.dll
+*.cso
+*.log
+Thumbs.db
+.DS_Store
+.env
+.env.*
