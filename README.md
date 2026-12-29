@@ -2,13 +2,13 @@
 
 从暮色中的河岸出发，穿过街灯和便利店，沿木桥走到云上。桥面第一次变宽时，回头可以看见小镇和水面。再往上，八处风景在同一座观景台四周展开。
 
-**[下载游戏 · Windows x64](https://github.com/only307/shanhe-bian/releases)**　 ·　[操作说明](docs/启动与操作.txt)　 ·　[台上八景](#台上八景)　 ·　[开发指南](工程/开发与复现.md)
+**[下载游戏 · Windows x64](https://github.com/only307/shanhe-bian/releases/download/v1.0.0/shanhe-bian-windows-x64.zip)**　 ·　[v1.0.0 发布页](https://github.com/only307/shanhe-bian/releases/tag/v1.0.0)　 ·　[操作说明](docs/启动与操作.txt)　 ·　[台上八景](#台上八景)　 ·　[开发指南](工程/开发与复现.md)
 
 ![河岸街道与黄昏的天空](docs/screenshots/起点.jpg)
 
 ## 在 Windows 上游玩
 
-只想游玩时，在 [Releases](https://github.com/only307/shanhe-bian/releases) 下载 **`shanhe-bian-windows-x64.zip`（约 853 MB）**，完整解压后打开「山河彼岸」文件夹。游戏使用 Direct3D 11，可在 Windows x64 上离线运行。两个程序共用 `data` 和 `许可` 文件夹。
+只想游玩时，下载 **[Windows 游戏包](https://github.com/only307/shanhe-bian/releases/download/v1.0.0/shanhe-bian-windows-x64.zip)**（约 853 MB），完整解压后打开「山河彼岸」文件夹。游戏使用 Direct3D 11，可在 Windows x64 上离线运行。两个程序共用 `data` 和 `许可` 文件夹。
 
 | 从哪里开始 | 双击打开 | 适合的玩法 |
 | --- | --- | --- |
@@ -43,7 +43,7 @@
 
 ## 从源码构建
 
-1. 获取仓库源码和[同一版本](https://github.com/only307/shanhe-bian/releases)的开发素材包 `shanhe-bian-assets.zip`（约 1.41 GB），将压缩包里的「工程」和「素材包许可」解压到仓库根目录。「工程」应与已有目录合并，解压后能找到 `工程/raw/observatory.ico`。
+1. 下载 [v1.0.0 源码](https://github.com/only307/shanhe-bian/archive/refs/tags/v1.0.0.zip) 和[开发素材包](https://github.com/only307/shanhe-bian/releases/download/v1.0.0/shanhe-bian-assets.zip)（约 1.41 GB）。先解压源码，再将素材包里的「工程」和「素材包许可」解压到仓库根目录。「工程」应与已有目录合并，解压后能找到 `工程/raw/observatory.ico`。
 2. 准备 Windows x64、PowerShell 7、Visual Studio 2022 的 C++ 工具链、Windows SDK、Python 3.11（NumPy、Pillow、OpenCV）和 Node.js。离线光照构建使用 AVX2。完整复查建议预留 20 GB 磁盘空间。
 3. 在仓库根目录用独立的 PowerShell 7 窗口运行以下命令。
 
